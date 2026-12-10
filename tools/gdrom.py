@@ -17,10 +17,11 @@ def _bcd(b):
 
 
 class Disc:
-    def __init__(self, root=ROOT):
+    def __init__(self, root=ROOT, base=None):
+        base = base or BASE   # 12-10: 북미판 = 'Soulcalibur (USA) (Track %d).bin'
         self.tracks = []  # (start_lba, nsec, path, data_off)
         for t in DATA_TRACKS:
-            p = os.path.join(root, BASE % t)
+            p = os.path.join(root, base % t)
             size = os.path.getsize(p)
             assert size % RAW == 0, (p, size)
             with open(p, "rb") as f:

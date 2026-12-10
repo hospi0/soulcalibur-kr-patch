@@ -176,6 +176,8 @@ def build_1st_read(rows, cmap, report):
         evicted += out
         if p < run["end"]:
             holes.append([p, run["end"]])
+    global HOLES
+    HOLES = holes                      # 12-11: 자막 이식 덩이를 둘 빈칸(2차 배치 뒤 남은 것)
     # 2차: 쫓겨난 것을 남는 자리에 (큰 것부터 first-fit)
     holes.sort(key=lambda h: -(h[1] - h[0]))
     for r in sorted(evicted, key=lambda r: -len(r["bytes"])):
@@ -226,6 +228,8 @@ def main():
     for r in rows:
         if r["kr"] and r["kr"] != BLANK:
             syl |= {ch for ch in ESC.sub("", r["kr"]) if "가" <= ch <= "힣"}
+    import subs_jp                     # 12-11: 북미판 승리·등장 대사 자막 이식 — 자막 음절도 글자표에
+    syl |= subs_jp.syllables()
     cmap = assign(sorted(syl))
     print("한글 %d종 배정 → work/charmap.json" % len(cmap))
 
@@ -241,6 +245,9 @@ def main():
 
     new1, orig1, placed, moved, runs = build_1st_read(rows, cmap, report)
     print("1ST_READ 재배치: run %d개, 옮긴 문자열 %d개" % (len(runs), moved))
+    new1 = bytearray(new1)
+    sub_exempt, sub_info = subs_jp.build(new1, cmap, encode, HOLES)
+    new1 = bytes(new1)
 
     km = patch_inplace("KMISSION.DAT", rows, cmap, report)
     kg = patch_inplace("KGALLERY.DAT", rows, cmap, report)
@@ -266,6 +273,7 @@ def main():
         if r["file"] == "1ST_READ.BIN":
             for q in r["refs"]:
                 ptrpos.update(range(q, q + 4))
+    ptrpos.update(sub_exempt)          # 12-11: 자막 이식이 바꾼 리터럴 2개
     diff = [i for i in range(len(orig1))
             if orig1[i] != new1[i] and not mask[i] and i not in ptrpos]
     if diff:
