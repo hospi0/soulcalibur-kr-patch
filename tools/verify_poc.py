@@ -15,7 +15,7 @@ from krmap import sjis2jis, jis2idx
 from font import FONT_OFF, GLYPH, CELL_W, CELL_H, ROWB
 from extract_text import is_lead, is_trail
 
-OUTER = r"F:\hospi\roms\dc roms\Soulcalibur (Japan)\Soulcalibur (Japan) (Track 3).bin"
+OUTER = r"C:\claude\project\soulcalibur-kr-patch\work\disc\Soulcalibur (Japan) (Track 3).bin"
 BODY_OFF, BODY_LEN = 0x0F73CF, 1720
 TITLE_OFF, TITLE_LEN = 0x0F73C0, 14
 

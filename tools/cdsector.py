@@ -77,7 +77,7 @@ def fix_sector(sec):
 
 if __name__ == "__main__":
     import os, random
-    p = r"F:\hospi\roms\dc roms\Soulcalibur (Japan)\Soulcalibur (Japan)\Soulcalibur (Japan) (Track 3).bin"
+    p = r"D:\hospi\My Documents\한글패치\DC\dc\Soulcalibur (Japan)\Soulcalibur (Japan) (Track 3).bin"
     n = os.path.getsize(p) // 2352
     random.seed(1)
     idx = [0, 1, 2, n - 1] + [random.randrange(n) for _ in range(400)]

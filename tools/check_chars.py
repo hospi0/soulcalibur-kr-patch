@@ -48,7 +48,7 @@ if __name__ == "__main__":
     bad = collections.Counter()
     why = {}
     rows = 0
-    for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))):
+    for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))) + sorted(glob.glob(os.path.join("work", "tr_extra", "sc_*.tsv"))):  # 12-10: 내가 추가한 표는 work/tr_extra(my files 는 사용자 폴더)
         for line in list(io.open(p, encoding="utf-8"))[1:]:
             c = line.rstrip("\n").split("\t")
             if len(c) < 8 or not c[7].strip():

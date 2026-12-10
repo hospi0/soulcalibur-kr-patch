@@ -56,7 +56,7 @@ def main():
     probs = []
     cnt = collections.Counter()
     total = done = 0
-    for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))):
+    for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))) + sorted(glob.glob(os.path.join("work", "tr_extra", "sc_*.tsv"))):  # 12-10: 내가 추가한 표는 work/tr_extra(my files 는 사용자 폴더)
         for l in list(io.open(p, encoding="utf-8"))[1:]:
             c = l.rstrip("\n").split("\t")
             total += 1
@@ -101,7 +101,7 @@ def main():
           % (total, done, 100.0 * done / total, len(probs)))
     for k, v in cnt.most_common():
         print("   %-14s %d" % (k, v))
-    rep = os.path.join("my files", "문제_미병합.tsv")
+    rep = os.path.join("work", "문제_미병합.tsv")   # 12-10: my files 는 사용자 폴더
     with io.open(rep, "w", encoding="utf-8", newline="\n") as f:
         f.write("id\tgroup\tbudget\t사유\torig\tkr_거부됨\n")
         for r in probs:

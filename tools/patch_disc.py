@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 from gdrom import Disc, walk
 from cdsector import fix_sector
 
-OUTER = r"F:\hospi\roms\dc roms\Soulcalibur (Japan)\Soulcalibur (Japan) (Track 3).bin"
+OUTER = r"C:\claude\project\soulcalibur-kr-patch\work\disc\Soulcalibur (Japan) (Track 3).bin"   # 12-10: 원본 사본에 적용(F: 일본판 bin 폴더 없음)
 TARGETS = ["1ST_READ.BIN", "CINIT.DAT", "KMISSION.DAT", "KGALLERY.DAT", "KENDING.DAT"]
 RAW = 2352
 

@@ -6,7 +6,7 @@
 """
 import os, struct, sys
 
-ROOT = r"F:\hospi\roms\dc roms\Soulcalibur (Japan)\Soulcalibur (Japan)"
+ROOT = r"D:\hospi\My Documents\한글패치\DC\dc\Soulcalibur (Japan)"   # 12-10: 원본(읽기만) — F: 폴더 없어짐
 BASE = "Soulcalibur (Japan) (Track %d).bin"
 DATA_TRACKS = (1, 3)
 RAW = 2352

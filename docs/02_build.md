@@ -67,3 +67,12 @@ jis <= 0x2840:  idx =       ((jis-0x2121)>>8)*94 + ((jis-0x2121)&0xFF)
 - 비교 기준은 «지금 디스크에 든 것» — 재패치 때 불필요해진 섹터도 되돌아간다
 - 파일 크기 무변경이라 ISO 디렉터리·LBA 를 안 건드린다
 - 섹터마다 user data 교체 + **EDC/P/Q 재계산**
+
+## 2026-12-10 갱신 (v0.96 해시만 갱신)
+
+- 하스피 스샷(갤러리 «No.018「2nd マキシ」» 일본어) → 갤러리 «항목명» 26개가 표에 없었다(짧은 이름이 추출 거름에 걸림).
+  `tools/add_missed3.py` = `kgallery.parse` 로 레코드 이름 전부와 표 대조 → 일본어 21개 추가(work/tr_extra/sc_22.tsv, id 9601~). 영문 5개는 캡션처럼 영문 유지.
+- ⛔`my files` 는 사용자 폴더 — 내가 만든 표는 `work/tr_extra/`, 검사 보고는 `work/문제_미병합.tsv`. build_all·validate_tsv·check_chars·check_align 이 둘 다 읽음.
+- 원본 = `D:\hospi\My Documents\한글패치\DC\dc\Soulcalibur (Japan)`(읽기만, md5 92af6689…). F: 일본판 bin 폴더 없음 → 패치는 `work/disc/` 사본에 적용.
+- 빌드 → patch_disc → 트랙 3 md5 ea95769a7660fe01c50b22c6d3404edf · `tools/make_dist.py`(스내처 것 옮김) → dist/Soulcalibur_KR_v0.96.zip(630B70F1…).
+  GitHub 공개 릴리즈 v0.96 은 그대로, 새 묶음은 «초안(비공개)» 릴리즈 v0.96-2.

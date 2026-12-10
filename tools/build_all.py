@@ -34,7 +34,7 @@ ESCSEQ = re.compile(r"\\x([0-9A-Fa-f]{2})|\\r|\\n|\\t|\\\\")
 # ---------- 입력 ----------
 def load_rows():
     rows = []
-    for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))):
+    for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))) + sorted(glob.glob(os.path.join("work", "tr_extra", "sc_*.tsv"))):  # 12-10: 내가 추가한 표는 work/tr_extra(my files 는 사용자 폴더)
         for l in list(io.open(p, encoding="utf-8"))[1:]:
             c = l.rstrip("\n").split("\t")
             rows.append({"id": int(c[0]), "file": c[1], "off": int(c[2], 16),
