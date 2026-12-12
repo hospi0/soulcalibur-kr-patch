@@ -6,11 +6,11 @@ r"""배포 묶음 — dist/<NAME>/ : 트랙 3 xdelta + xdelta.exe + readme.txt(C
 import hashlib, os, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 
-VER = 'v0.96'   # 규칙: 같은 버전 안 내용 변경은 해시만 갱신
+VER = 'v0.97'   # 12-11 하스피 «0.01씩 높여»   # 규칙: 같은 버전 안 내용 변경은 해시만 갱신
 XDELTA = r'C:\claude\utils\xdelta.exe'
 SRC = r'D:\hospi\My Documents\한글패치\DC\dc\Soulcalibur (Japan)\Soulcalibur (Japan) (Track 3).bin'   # 원본(읽기만)
 OUT = os.path.join(ROOT, 'work', 'disc', 'Soulcalibur (Japan) (Track 3).bin')   # patch_disc.py 결과
-INSTALLED = None   # F: 일본판 bin 폴더 없음
+INSTALLED = r'F:\hospi\roms\dc roms\Soulcalibur (Japan)\Soulcalibur (Japan) (Track 3).bin'   # 12-11 F: 원래 폴더 bin
 NAME = 'Soulcalibur_KR_' + VER
 TITLE = '소울칼리버 (드림캐스트 일본판) 한글 패치 ' + VER
 

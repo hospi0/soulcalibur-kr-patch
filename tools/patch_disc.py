@@ -27,7 +27,7 @@ def dir_size_patch(disc, track_start, name, lba, old, new):
         s = disc.sector(track_start + i)
         if s[1:6] == b"CD001" and s[0] == 1:
             break
-    out = []
+    out = []; found = []
     def scan(dlba, dlen):
         for k in range((dlen + 2047) // 2048):
             sec = bytearray(disc.sector(dlba + k)); off = 0; hit = False
@@ -37,14 +37,17 @@ def dir_size_patch(disc, track_start, name, lba, old, new):
                 nm = bytes(r[33:33 + r[32]]).split(b";")[0].decode("ascii", "replace")
                 if r[25] & 2 and r[32] > 1 or (r[25] & 2 and r[32] == 1 and r[33] > 1):
                     pass
+                if nm == name and ext == lba and size == new:
+                    found.append(dlba + k)          # 12-11: 지난 재패치에서 이미 새 크기 — 고칠 것 없음
                 if nm == name and ext == lba and size == old:
+                    found.append(dlba + k)
                     struct.pack_into("<I", sec, off + 10, new); struct.pack_into(">I", sec, off + 14, new); hit = True
                 off += ln
             if hit:
                 out.append((dlba + k, bytes(sec)))
     root = s[156:156 + 34]
     scan(struct.unpack_from("<I", root, 2)[0], struct.unpack_from("<I", root, 10)[0])
-    assert len(out) == 1, ("디렉터리 기록을 못 찾음", name, len(out))
+    assert len(found) == 1, ("디렉터리 기록을 못 찾음", name, len(found))
     return out
 
 

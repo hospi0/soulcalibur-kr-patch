@@ -32,15 +32,34 @@ ESCSEQ = re.compile(r"\\x([0-9A-Fa-f]{2})|\\r|\\n|\\t|\\\\")
 
 
 # ---------- 입력 ----------
-def load_rows():
+EXCLUDE = set()          # 12-11: 덮어쓰기 표를 다시 계산할 때 그 표 자체는 빼고 읽음(tools/series_apply.py)
+
+# 전프로젝트 규칙(12-11 점검에서 빠진 것 발견): 문장부호 바로 뒤 공백 1칸(반각·전각) 삭제. 2칸 이상 채움 공백은 둠.
+# 제어 이스케이프(\xNN·\r·\n)로 쪼갠 조각마다. 예외: 원문에도 «그 부호 + 공백»이 있으면 그 부호는 둠(원문 배치·값 칸).
+PUNCT = ',.!?:;)]}\'"~、。，．！？：；）］｝」』】〉》”’…‥・·～〜♪♥'
+_PR = re.compile('([' + re.escape(PUNCT) + '])[ 　](?![ 　])')
+_PSPLIT = re.compile(r'(\\x[0-9A-Fa-f]{2}|\\r|\\n|\\t|\\\\)')
+
+
+def squeeze(kr, orig=''):
+    keep = {ch for ch in PUNCT if (ch + ' ') in orig or (ch + '　') in orig}
+    def sub(m): return m.group(0) if m.group(1) in keep else m.group(1)
+    return ''.join(p if _PSPLIT.fullmatch(p) else _PR.sub(sub, p) for p in _PSPLIT.split(kr))
+
+
+def load_rows(raw=False):
     rows = []
     for p in sorted(glob.glob(os.path.join("my files", "sc_*.tsv"))) + sorted(glob.glob(os.path.join("work", "tr_extra", "sc_*.tsv"))):  # 12-10: 내가 추가한 표는 work/tr_extra(my files 는 사용자 폴더)
+        if os.path.basename(p) in EXCLUDE: continue
         for l in list(io.open(p, encoding="utf-8"))[1:]:
             c = l.rstrip("\n").split("\t")
             rows.append({"id": int(c[0]), "file": c[1], "off": int(c[2], 16),
                          "len": int(c[3]), "bud": int(c[4]), "group": c[5],
-                         "orig": c[6], "kr": c[7]})
-    return rows
+                         "orig": c[6], "kr": c[7] if raw else squeeze(c[7], c[6])})
+    # 12-11: 같은 id 가 다시 나오면 «나중 표»(work/tr_extra 덮어쓰기 표)가 이김 — my files 는 사용자 폴더라 못 고침
+    last = {}
+    for i, r in enumerate(rows): last[r["id"]] = i
+    return [r for i, r in enumerate(rows) if last[r["id"]] == i]
 
 
 def encode(esc, cmap):
